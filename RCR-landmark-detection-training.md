@@ -2,6 +2,8 @@
 
 This page explains how to use the app `rcr-train` to train a landmark detection model.
 
+Note: This guide applies to the `devel` branch.
+
 ### You will need:
 * LFPW with .pts landmarks from http://ibug.doc.ic.ac.uk/resources/facial-point-annotations/
 * the OpenCV face detector (`haarcascade_frontalface_alt2.xml`)
