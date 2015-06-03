@@ -22,7 +22,7 @@ In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you wa
 
 ### Training time and important remarks
 
-Make sure to enable `/OPENMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"). There is a potential problem in Linux, see below.
+Make sure to enable `/OpenMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"). There is a potential problem in Linux, see below.
 
 The following are some reference numbers for training time and memory consumption **on Windows with Visual Studio 2013/2015** (CPU is a i7-4700MQ):
 
