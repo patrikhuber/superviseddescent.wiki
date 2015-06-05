@@ -34,6 +34,6 @@ The following are some reference numbers for training time and memory consumptio
 | 42            | 15 minutes    | ~11 GB    |
 | 68            | ~45 minutes   | too much :-) |
 
-**Note 1**: On Linux, `clang` does not seem to parallelise its `PartialPivLU` with `-fopenmp`. This means it takes 5x or more longer with `clang` to train a model. I tried `clang-3.5` and `clang-3.7.0-svn239158`. I think OpenMP support is not integrated into `clang` yet. On `gcc` it parallelises fine.
+**Note 1**: On Linux with `clang`, it does not seem to parallelise `PartialPivLU` with `-fopenmp`. This means it takes 5x or more longer with `clang` to train a model. I tried `clang-3.5` and `clang-3.7.0-svn239158`. I think OpenMP support is not integrated into `clang` yet. On `gcc` it parallelises fine.
 
 **Note 2**: RAM usage is probably higher than it should be, I'll look into it after 15 June.
