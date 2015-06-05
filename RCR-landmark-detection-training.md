@@ -24,7 +24,7 @@ In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you wa
 
 ### Training time and important remarks
 
-Make sure to enable `/OpenMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"). There is a potential problem in Linux, see below.
+Make sure to enable `/OpenMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"), or to compile with `-fopenmp` on Linux. There is a potential problem with `clang`, see below.
 
 The following are some reference numbers for training time and memory consumption on Windows with Visual Studio 2013/2015 (CPU is a i7-4700MQ):
 
@@ -34,8 +34,6 @@ The following are some reference numbers for training time and memory consumptio
 | 42            | 15 minutes    | ~11 GB    |
 | 68            | ~45 minutes   | too much :-) |
 
-**Note 1**: On Linux, Eigen does not seem to parallelise its `PartialPivLU` with `-fopenmp`, even though [it should](http://eigen.tuxfamily.org/dox/group__TopicLinearAlgebraDecompositions.html). But I only did a quick test and may be wrong. If it is in fact a problem of Eigen, I am not sure what we can do - we're inverting a huge matrix and it just takes time without parallelisation. It looks like it takes 5x or more longer on Linux at the moment.
-
-**Update**: `gcc-4.8.2` parallelises `PartialPivLU` just fine with `-fopenmp`, so the training time should be similar to the timings in above table. It does **not** however parallelise on `clang-3.5` and `clang-3.7.0-svn239158`. I guess for now this means: prefer to compile with gcc under Linux.
+**Note 1**: On Linux, `clang` does not seem to parallelise its `PartialPivLU` with `-fopenmp`. This means it takes 5x or more longer with `clang` to train a model. I tried `clang-3.5` and `clang-3.7.0-svn239158`. I think OpenMP support is not integrated into `clang` yet. On `gcc` it parallelises fine.
 
 **Note 2**: RAM usage is probably higher than it should be, I'll look into it after 15 June.
