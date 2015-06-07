@@ -22,6 +22,8 @@ In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you wa
 
 **Be sure to always include the landmarks 37, 40, 43 and 46 when you train the model.** They will be used to calculate the inter eye distance and normalise the model update (and calculate the test error). You can also edit `rcr_eval.cfg` and specify a list of landmarks for each eye (see `rightEye`, `leftEye`) - the average of them will be used as the eye center. However, modifying this file is not thoroughly tested yet.
 
+**Update:** Make sure to also include **landmark 58**, it's needed before training by `check_face()`, which makes sure what the face detector detected on the training (and test) data is the correct face. `rcr-train` runs without error or warning when you don't include it, but some images it learns from might contain garbage (the face detector is not perfect!).
+
 ### Training time and important remarks
 
 Make sure to enable `/OpenMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"), or to compile with `-fopenmp` on Linux. There is a potential problem with `clang`, see below.
