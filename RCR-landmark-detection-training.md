@@ -2,8 +2,6 @@
 
 This page explains how to use the app `rcr-train` to train a landmark detection model.
 
-Note: This guide applies to the `devel` branch.
-
 ### You will need:
 * LFPW with .pts landmarks from http://ibug.doc.ic.ac.uk/resources/facial-point-annotations/
 * the OpenCV face detector (`haarcascade_frontalface_alt2.xml`)
@@ -24,18 +22,14 @@ In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you wa
 
 **Update:** Make sure to also include **landmark 58**, it's needed before training by `check_face()`, which makes sure what the face detector detected on the training (and test) data is the correct face. `rcr-train` runs without error or warning when you don't include it, but some images it learns from might contain garbage (the face detector is not perfect!).
 
-### Training time and important remarks
+### Training time and some remarks
 
-Make sure to enable `/OpenMP` in Visual Studio (go to Visual Studio project properties, under "C/C++"), or to compile with `-fopenmp` on Linux. There is a potential problem with `clang`, see below.
+My CMake scripts should automatically add `/OpenMP` in Visual Studio and `-fopenmp` on Linux, so the training should be fairly quick. If you're using `clang`, I think you need to specify an OpenMP runtime when running `rcr-train`.
 
-The following are some reference numbers for training time and memory consumption on Windows with Visual Studio 2013/2015 (CPU is a i7-4700MQ):
+The following are some reference numbers for training time and memory consumption on Windows with Visual Studio 2013/2015 (CPU is an i7-4700MQ):
 
 | num landmarks | training time | RAM usage |
 |---------------|---------------|-----------|
-| 22            |  5 minutes    |  ~6 GB    |
-| 42            | 15 minutes    | ~11 GB    |
-| 68            | ~45 minutes   | too much :-) |
-
-**Note 1**: On Linux with `clang`, it does not seem to parallelise `PartialPivLU` with `-fopenmp`. This means it takes 5x or more longer with `clang` to train a model. I tried `clang-3.5` and `clang-3.7.0-svn239158`. I think OpenMP support is not integrated into `clang` yet. On `gcc` it parallelises fine.
-
-**Note 2**: RAM usage is probably higher than it should be, I'll look into it after 15 June.
+| 22            |  5 minutes    |  <1 GB    |
+| 42            | 15 minutes    |  <1 GB    |
+| 68            | ~45 minutes   |  <2 GB    |
