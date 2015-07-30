@@ -16,7 +16,7 @@ This will produce a .bin file (nearly) identical to the model in the repo. “Ne
 
 ### Specifying which landmarks to train
 
-In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you want to train (they correspond to the indices found on the iBug homepage). The indices will be stored in the model and can later be used in `rcr-detect`. There's a few caveats at the moment with training models with more than around 40-45 landmarks - see below (especially on Linux).
+In the file `rcr_training_22.cfg`, you can freely change the landmark IDs you want to train (they correspond to the indices found on the iBug homepage). The indices will be stored in the model and can later be used in `rcr-detect`.
 
 **Be sure to always include the landmarks 37, 40, 43 and 46 when you train the model.** They will be used to calculate the inter eye distance and normalise the model update (and calculate the test error). You can also edit `rcr_eval.cfg` and specify a list of landmarks for each eye (see `rightEye`, `leftEye`) - the average of them will be used as the eye center. However, modifying this file is not thoroughly tested yet.
 
